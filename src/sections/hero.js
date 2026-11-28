@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import roverImage from '../assets/mark-vi.png';
 import { asset } from '../core/dom.js';
 import { lenis } from '../core/scroll.js';
+import { whenReady } from '../core/preload.js';
 import { scrambleText } from '../core/scramble.js';
 import { bootCrosshair } from '../core/cursor.js';
 import { setSmokeActive } from '../effects/smoke.js';
@@ -70,7 +71,8 @@ export function initIntro() {
   const entrance = heroEntrance();
   const splashParts = ['#splash-logo', '#splash-logo-text'];
 
-  gsap.timeline({
+  const intro = gsap.timeline({
+    paused: true,
     onComplete: () => {
       entrance.play();
       lenis.start();
@@ -81,6 +83,12 @@ export function initIntro() {
     .to(splashParts, { opacity: 0, y: -15, duration: 0.4, ease: 'power3.in', delay: 0.4 })
     .to('#splash-screen', { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, '-=0.1')
     .set('#splash-screen', { display: 'none' });
+
+  const logos = [...document.querySelectorAll('#splash-logo, .nav-logo-icon img')];
+  whenReady(logos).then(() => {
+    ScrollTrigger.refresh();
+    intro.play();
+  });
 }
 
 export function initHeroScroll() {

@@ -48,6 +48,11 @@
   gap: 16px;
 }
 
+.splash-logo,
+.splash-logo-text {
+  opacity: 0;
+}
+
 .splash-logo {
   width: 60px;
   height: 60px;
@@ -80,4 +85,18 @@
   text-transform: uppercase;
   color: var(--text-white);
   margin-top: 4px;
+}
+
+.exit-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease-in;
+}
+
+.exit-fade.is-active {
+  opacity: 1;
 }

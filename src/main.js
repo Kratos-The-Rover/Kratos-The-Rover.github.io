@@ -4,6 +4,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './core/scroll.js';
 import { reloadIfStale } from './core/freshness.js';
+import { preloadFonts } from './core/preload.js';
+import { initExitFade } from './core/exit-fade.js';
 import { cursorTemplate, initCursor } from './core/cursor.js';
 import { initStars, starsTemplate } from './effects/stars.js';
 import { initSmoke } from './effects/smoke.js';
@@ -21,6 +23,9 @@ import { aresTemplate, initAres } from './sections/ares.js';
 import { contactTemplate, footerTemplate } from './sections/contact.js';
 import { initLightbox, lightboxTemplate } from './sections/lightbox.js';
 import { initReveals } from './sections/reveals.js';
+
+preloadFonts();
+initExitFade();
 
 document.querySelector('#app').innerHTML = [
   splashTemplate,
