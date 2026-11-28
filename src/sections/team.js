@@ -167,8 +167,10 @@ function createTree(tree) {
       const duration = Math.max(0.05, segmentLength(step.head) / DRAW_SPEED);
       const at = timeline.duration();
 
+      if (segments.length) {
+        timeline.fromTo(segments, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration }, at);
+      }
       timeline
-        .fromTo(segments, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration }, at)
         .fromTo(head,
           { x: () => geometry.steps[i].head[0], y: () => geometry.steps[i].head[1] },
           { x: () => geometry.steps[i].head[2], y: () => geometry.steps[i].head[3], duration, immediateRender: i === 0 },
