@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import team from '../data/team.json';
-import { arrowIcon, asset, list, offsetWithin } from '../core/dom.js';
+import { arrowIcon, asset, list } from '../core/dom.js';
 import { addWebTargets } from '../effects/web-layer.js';
 
 const TIERS = ['Management', 'Mechanical', 'Electronics', 'Power', 'Life Detection & Controls', 'Autonomous', 'Communication'];
@@ -69,10 +69,11 @@ function spread(xs, centre, y, towardsCentre) {
 function measureTree(tree) {
   const rows = [...tree.querySelectorAll('.tree-row')];
   const labels = [...tree.querySelectorAll('.tree-label')];
+  const origin = tree.getBoundingClientRect();
   const centre = Math.round(tree.clientWidth / 2);
   const tiers = rows.map((row) => [...row.children].map((card) => {
-    const offset = offsetWithin(card, tree);
-    return { x: Math.round(offset.x + card.offsetWidth / 2), top: offset.y, bottom: offset.y + card.offsetHeight };
+    const rect = card.getBoundingClientRect();
+    return { x: rect.left - origin.left + rect.width / 2, top: rect.top - origin.top, bottom: rect.bottom - origin.top };
   }));
 
   const steps = [];

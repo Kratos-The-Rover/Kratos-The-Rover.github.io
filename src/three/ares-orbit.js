@@ -49,7 +49,7 @@ function prepareModel(scene) {
   return (size.length() * scale) / 2;
 }
 
-export function mountAriesOrbit(canvas, url) {
+export function mountAresOrbit(canvas, url) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 

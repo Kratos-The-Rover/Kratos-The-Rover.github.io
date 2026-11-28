@@ -34,7 +34,7 @@
   .media-section,
   .contact-section,
   .about-section,
-  .aries-views,
+  .ares-views,
   .footer {
     padding-right: 40px !important;
   }
@@ -70,32 +70,32 @@
     width: 18px;
   }
 
-  .aries-rover {
+  .ares-rover {
     padding: 80px 0 120px;
   }
 
-  .aries-side {
+  .ares-side {
     width: 92%;
   }
 
-  .aries-orbit-canvas {
+  .ares-orbit-canvas {
     height: 60vh;
   }
 
-  .aries-views {
+  .ares-views {
     flex-wrap: wrap;
     justify-content: space-around;
     gap: 48px 16px;
     padding: 80px 16px 0;
   }
 
-  .aries-view--front,
-  .aries-view--back,
-  .aries-view--side {
+  .ares-view--front,
+  .ares-view--back,
+  .ares-view--side {
     width: 44%;
   }
 
-  .aries-view--top {
+  .ares-view--top {
     width: 30%;
   }
 
@@ -190,7 +190,7 @@
     line-height: 2.2;
   }
 
-  .aries-side-caption {
+  .ares-side-caption {
     margin-top: 12px;
   }
 }

@@ -14,7 +14,7 @@ export const historyTemplate = () => `
     </div>
     <div class="history-phase" id="history-phase-3">
       <p class="history-title-small">Project Kratos</p>
-      <h2 class="history-title-large">ARIES</h2>
+      <h2 class="history-title-large">ARES</h2>
       <p class="history-coming">coming soon</p>
     </div>
   </section>`;

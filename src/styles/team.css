@@ -71,11 +71,12 @@
 }
 
 .tree-row {
+  --gap: clamp(16px, 6vw, 120px);
   position: relative;
   z-index: 1;
   display: flex;
   justify-content: center;
-  gap: 120px;
+  gap: var(--gap);
   margin-top: 150px;
 }
 
@@ -84,13 +85,13 @@
 }
 
 .tree-card {
-  width: 220px;
+  flex: 0 1 220px;
+  min-width: 0;
   text-align: center;
 }
 
 .tree-card .team-meta {
-  width: 300px;
-  margin-left: -40px;
+  margin-inline: max(-40px, calc(var(--gap) / -2 + 4px));
 }
 
 .tree-card .team-photo {

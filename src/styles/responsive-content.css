@@ -78,7 +78,7 @@
   }
 
   .tree-row {
-    gap: 12px;
+    --gap: 12px;
     margin-top: 130px;
   }
 
@@ -87,7 +87,7 @@
   }
 
   .tree-card {
-    width: min(104px, 29vw);
+    flex-basis: min(104px, 29vw);
   }
 
   .tree-card .team-meta {

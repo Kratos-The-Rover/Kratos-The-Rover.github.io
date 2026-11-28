@@ -8,7 +8,7 @@ const SECTIONS = [
   ['#competitions', 'COMPETITIONS'],
   ['#team', 'TEAM'],
   ['#media', 'GALLERY'],
-  ['#history', 'ARIES'],
+  ['#history', 'ARES'],
   ['#contact', 'CONTACT'],
 ];
 const ABOUT_LANDING = 0.6;

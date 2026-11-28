@@ -10,7 +10,7 @@ The website of **Project Kratos**, the Mars rover team of BITS Pilani, K. K. Bir
 - [Vite](https://vite.dev) — dev server and production build
 - [GSAP](https://gsap.com) + ScrollTrigger — scroll-driven animation
 - [Lenis](https://lenis.darkroom.engineering) — smooth scrolling
-- [three.js](https://threejs.org) — the ARIES 3D sequence (loaded on demand)
+- [three.js](https://threejs.org) — the ARES 3D sequence (loaded on demand)
 
 No framework: the page is rendered from template functions and plain DOM APIs.
 
@@ -29,13 +29,13 @@ npm run preview   # serve the production build
 
 ```
 index.html
-public/                 static files served as-is (photos, team portraits, ARIES renders, 3D model)
+public/                 static files served as-is (photos, team portraits, ARES renders, 3D model)
 src/
   main.js               renders the page and initialises every section, in page order
   core/                 smooth scrolling, cursor, text scramble, DOM helpers, stale-build reload
   effects/              stars, smoke, nebulae, the cursor-web canvas and the triangle scrollbar
   sections/             one module per section: its markup and its behaviour
-  three/                the ARIES camera sequence (three.js)
+  three/                the ARES camera sequence (three.js)
   data/                 site copy, team and gallery content
   styles/               one stylesheet per area, imported in order by index.css
 ```

@@ -17,7 +17,7 @@ import { competitionsTemplate, initCompetitions } from './sections/competitions.
 import { initTeam, teamTemplate } from './sections/team.js';
 import { galleryTemplate, initGallery } from './sections/gallery.js';
 import { historyTemplate, initHistory } from './sections/history.js';
-import { ariesTemplate, initAries } from './sections/aries.js';
+import { aresTemplate, initAres } from './sections/ares.js';
 import { contactTemplate, footerTemplate } from './sections/contact.js';
 import { initLightbox, lightboxTemplate } from './sections/lightbox.js';
 import { initReveals } from './sections/reveals.js';
@@ -38,7 +38,7 @@ document.querySelector('#app').innerHTML = [
   teamTemplate,
   galleryTemplate,
   historyTemplate,
-  ariesTemplate,
+  aresTemplate,
   contactTemplate,
   footerTemplate,
   lightboxTemplate,
@@ -55,7 +55,7 @@ initCompetitions();
 initTeam();
 initHistory();
 initSideNav();
-initAries();
+initAres();
 initScrollbar();
 initNebulae();
 initGallery();
