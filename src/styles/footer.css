@@ -11,9 +11,35 @@
 
 .footer-text {
   font-family: var(--font-haas);
-  font-size: 0.65rem;
+  font-size: 0.9rem;
   font-weight: 300;
   color: var(--text-muted);
+}
+
+.footer-credit {
+  color: var(--credit);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--credit) 40%, transparent);
+  padding-bottom: 1px;
+  transition: border-color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a.footer-credit:hover {
+  border-color: var(--credit);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--credit) 60%, transparent);
+}
+
+.footer-credit--pink {
+  --credit: #ff5fa8;
+}
+
+.footer-credit--purple {
+  --credit: #a970ff;
+}
+
+.footer-credit--blue {
+  --credit: #4f9bff;
 }
 
 .footer-brand {
