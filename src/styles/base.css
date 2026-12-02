@@ -38,6 +38,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Akira Expanded';
+  src: url('../assets/fonts/AkiraExpanded.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -57,6 +65,7 @@
   --img-filter: grayscale(0.5) brightness(0.98);
   --font-haas: 'Neue Haas Grotesk Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-stretch: 'Stretch Pro', 'Impact', sans-serif;
+  --font-akira: 'Akira Expanded', 'Stretch Pro', 'Impact', sans-serif;
 }
 
 html {

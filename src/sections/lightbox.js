@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import gallery from '../data/gallery.json';
+import gallery from 'virtual:gallery';
 import { asset, pad2 } from '../core/dom.js';
 import { lenis } from '../core/scroll.js';
 

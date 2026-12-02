@@ -3,6 +3,7 @@ import haasRoman from '../assets/fonts/NeueHaasGrotDisp-55Roman-Trial.woff2?url'
 import haasMedium from '../assets/fonts/NeueHaasGrotDisp-65Medium-Trial.woff2?url';
 import haasBold from '../assets/fonts/NeueHaasGrotDisp-75Bold-Trial.woff2?url';
 import stretch from '../assets/fonts/StretchPro.woff2?url';
+import akira from '../assets/fonts/AkiraExpanded.woff2?url';
 
 const HAAS = 'Neue Haas Grotesk Display';
 const FONTS = [
@@ -11,6 +12,7 @@ const FONTS = [
   { family: HAAS, weight: '500', url: haasMedium },
   { family: HAAS, weight: '700', url: haasBold },
   { family: 'Stretch Pro', weight: '400', url: stretch },
+  { family: 'Akira Expanded', weight: '400', url: akira },
 ];
 const ATTEMPTS = 4;
 const MAX_WAIT = 12000;

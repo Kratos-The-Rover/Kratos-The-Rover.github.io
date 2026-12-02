@@ -46,8 +46,11 @@ ScrollTrigger measures every trigger after the pins above it.
 ## Editing content
 
 Text, stats, competitions, videos and contact details live in `src/data/site.js`.
-Team members are in `src/data/team.json` and gallery photos in `src/data/gallery.json`;
-their image paths are relative to `public/`.
+Team members are in `src/data/team.json` (image paths relative to `public/`).
+
+The gallery shows every image in `public/images/gallery/`, in filename order — drop a photo in and it
+appears, no code change needed. Captions come from `src/data/gallery.json` where a file is listed there;
+others get a default caption.
 
 ## Deployment
 

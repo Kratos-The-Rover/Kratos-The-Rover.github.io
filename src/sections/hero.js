@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
+import roverImage from '../assets/ares.webp';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import roverImage from '../assets/mark-vi.png';
 import { asset } from '../core/dom.js';
 import { lenis } from '../core/scroll.js';
 import { whenReady } from '../core/preload.js';
@@ -35,15 +35,15 @@ export const heroTemplate = () => `
         <div class="grid-cross"></div>
       </div>
       <div class="hero-rover-wrapper" id="hero-rover-wrapper">
-        <img src="${roverImage}" alt="Mark VI Rover" class="hero-rover-img" id="rover-img" />
+        <img src="${roverImage}" alt="ARES Rover" class="hero-rover-img" id="rover-img" />
       </div>
     </div>
     <canvas id="smoke-canvas" class="smoke-canvas"></canvas>
     <div class="hero-content" id="hero-content">
       <p class="hero-label" id="hero-label">${LABEL}</p>
-      <h1 class="hero-title" id="hero-title">MARK VI</h1>
+      <h1 class="hero-title" id="hero-title">MARK VII</h1>
       <div class="hero-btn-wrapper" id="hero-btn-wrapper">
-        <a href="#about" class="hero-btn" id="hero-btn">LEARN MORE</a>
+        <a href="#ares-rover" class="hero-btn" id="hero-btn">LEARN MORE</a>
       </div>
     </div>
   </section>`;
@@ -111,3 +111,4 @@ export function initHeroScroll() {
     onEnterBack: () => setSmokeActive(true),
   });
 }
+

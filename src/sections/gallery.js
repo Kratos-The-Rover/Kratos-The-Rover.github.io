@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import gallery from '../data/gallery.json';
+import gallery from 'virtual:gallery';
 import { videos } from '../data/site.js';
 import { asset, list } from '../core/dom.js';
 
@@ -9,7 +9,7 @@ const GRID_LAG = 0.25;
 const videoTemplate = ({ id, title, event }, i) => `
       <figure class="video-card reveal${i === 0 ? ' video-card--feature' : ''}">
         <button class="video-frame grow" data-video="${id}" aria-label="Play: ${title}, ${event}">
-          <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" />
+          <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="" loading="lazy" />
           <span class="video-play" aria-hidden="true"></span>
         </button>
         <figcaption><span class="video-event">${event}</span>${title}</figcaption>

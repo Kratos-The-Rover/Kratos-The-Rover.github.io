@@ -136,3 +136,56 @@
   letter-spacing: 3px;
   color: var(--text-gray);
 }
+
+/* Feature callouts that fade in at the slow beats of the 3D camera path. Solid colour (no
+   background-clip gradient) so the title and its note always paint together. */
+.ares-orbit-caption {
+  position: absolute;
+  top: 50%;
+  left: 8vw;
+  z-index: 2;
+  max-width: 36vw;
+  margin: 0;
+  translate: 0 -50%;
+  opacity: 0;
+  visibility: hidden;
+  font-family: var(--font-akira);
+  font-size: clamp(1.1rem, 2.3vw, 2.1rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--text-white);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.ares-orbit-caption small {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-haas);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--text-gray);
+}
+
+.ares-orbit-title {
+  top: 12vh;
+  right: calc(var(--nav-gutter) + 2vw);
+  left: auto;
+  translate: none;
+  text-align: right;
+}
+
+/* Tall scroll runway for the side band; the band is positioned inside it from script. */
+.ares-runway {
+  position: relative;
+  height: 420vh;
+}
+
+.ares-runway .ares-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  will-change: transform;
+}

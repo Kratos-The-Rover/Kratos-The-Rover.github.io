@@ -46,6 +46,6 @@ const credit = ({ label, name, colour }) => {
 
 export const footerTemplate = () => `
   <footer class="footer">
-    <span class="footer-text">developed with absolutely no love by ${credit(CREDITS[0])}, ${credit(CREDITS[1])} and ${credit(CREDITS[2])} :)</span>
+    <span class="footer-text">developed with absolutely no love · designed and created by ${credit(CREDITS[0])}, maintained by ${credit(CREDITS[1])} and ${credit(CREDITS[2])} :)</span>
     <span class="footer-brand">KRATOS</span>
   </footer>`;

@@ -23,7 +23,19 @@ const achievementTemplate = ({ value, label, countFrom }) => `
               <span class="ach-label">${label}</span>
             </li>`;
 
-const competitionTemplate = ({ code, side, name, body, achievements }, i) => `
+const teaserTemplate = ({ code, side, teaser }, i) => `
+    <article class="comp comp--${side} comp--teaser">
+      <div class="comp-content">
+        <div class="comp-body reveal">
+          <p class="comp-kicker"><span class="comp-num">${pad2(i + 1)}</span>${code}</p>
+          <p class="comp-teaser">${teaser}</p>
+        </div>
+      </div>
+    </article>`;
+
+const competitionTemplate = (comp, i) => comp.teaser ? teaserTemplate(comp, i) : fullTemplate(comp, i);
+
+const fullTemplate = ({ code, side, name, body, achievements }, i) => `
     <article class="comp comp--${side}">
       <h3 class="comp-code" aria-label="${code}, ${name}">
         ${list([...code], (char) => `<span class="comp-letter" aria-hidden="true"><span>${char}</span></span>`)}
@@ -46,7 +58,11 @@ export const competitionsTemplate = () => `
     <span class="comp-track comp-track-stub" aria-hidden="true"></span>
     <span class="comp-track comp-track-v" aria-hidden="true"></span>
     <span class="comp-track comp-track-h" aria-hidden="true"></span>
+    <span class="comp-track comp-track-v comp-track-v2" aria-hidden="true"></span>
+    <span class="comp-track comp-track-h comp-track-h3" aria-hidden="true"></span>
+    <span class="comp-track comp-track-h comp-track-h4" aria-hidden="true"></span>
     <span class="line-head" aria-hidden="true"></span>
+    <span class="line-head line-head-branch" aria-hidden="true"></span>
     <div class="section-head reveal">
       <p class="section-label glitch" data-text="where we compete">where we compete</p>
       <h2 class="section-title">COMPETITIONS</h2>
@@ -71,7 +87,7 @@ function animateCodes() {
       stagger: 0.6,
       duration: 1,
       scrollTrigger: {
-        trigger: comp.querySelector('.comp-code'),
+        trigger: comp.querySelector('.comp-code') || comp,
         start: 'top bottom',
         endTrigger: comp.querySelector('.comp-body'),
         end: 'top 65%',
@@ -94,34 +110,56 @@ function animateCodes() {
 }
 
 function animateTrack(section) {
-  const [first, second] = section.querySelectorAll('.comp-num');
+  const nums = [...section.querySelectorAll('.comp-num')];
+  const comps = [...section.querySelectorAll('.comp')];
+  const [first, second, third, fourth] = nums;
   const stub = section.querySelector('.comp-track-stub');
+  const pick = (name) => section.querySelector(`.comp-track-${name}`);
   const vertical = section.querySelector('.comp-track-v');
   const horizontal = section.querySelector('.comp-track-h');
+  const [v2, h3, h4] = ['v2', 'h3', 'h4'].map(pick);
   const head = section.querySelector('.line-head');
+  const branchHead = section.querySelector('.line-head-branch');
   let geometry = null;
 
+  // Right edge of the ARC block (big letters, body, achievements) and of its kicker text.
+  const rightEdge = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().right - section.getBoundingClientRect().left;
+  };
+
   const layout = () => {
-    const a = offsetWithin(first, section);
-    const b = offsetWithin(second, section);
-    const y1 = Math.round(a.y + first.offsetHeight / 2);
-    const y2 = Math.round(b.y + second.offsetHeight / 2);
+    const pts = nums.map((num) => {
+      const p = offsetWithin(num, section);
+      return { x: p.x, y: Math.round(p.y + num.offsetHeight / 2) };
+    });
+    const [a, b, c, d] = pts;
     const x = Math.round(a.x - TRACK_INSET);
-    gsap.set(stub, { left: x, top: y1, width: TRACK_INSET - TRACK_GAP });
-    gsap.set(vertical, { left: x, top: y1, height: y2 - y1 });
-    gsap.set(horizontal, { left: x, top: y2, width: b.x - TRACK_GAP - x });
-    geometry = { start: a.x - TRACK_GAP, x, y1, y2, end: b.x - TRACK_GAP };
+    // The main line drops straight down from the end of the URC branch to ARCH; a second point peels
+    // off it into ARC from the right.
+    const end2 = b.x - TRACK_GAP;
+    const kickerEnd = Math.round(rightEdge(third.parentElement) + TRACK_GAP);
+    gsap.set(stub, { left: x, top: a.y, width: TRACK_INSET - TRACK_GAP });
+    gsap.set(vertical, { left: x, top: a.y, height: b.y - a.y });
+    gsap.set(horizontal, { left: x, top: b.y, width: end2 - x });
+    gsap.set(v2, { left: end2, top: b.y, height: d.y - b.y });
+    gsap.set(h3, { left: kickerEnd, top: c.y, width: end2 - kickerEnd, transformOrigin: 'right center' });
+    gsap.set(h4, { left: end2, top: d.y, width: d.x - TRACK_GAP - end2 });
+    geometry = { start: a.x - TRACK_GAP, x, y1: a.y, y2: b.y, y3: c.y, y4: d.y, end2, kickerEnd, end4: d.x - TRACK_GAP };
   };
   layout();
   ScrollTrigger.addEventListener('refreshInit', layout);
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
-  gsap.timeline({
+  // The head runs down to URC and follows its branch for a bit, then peels off downwards to the right
+  // of the ARC block, sends a branch back into ARC from the right, and finishes at ARCH.
+  const timeline = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: first,
       start: 'center 60%',
-      endTrigger: second,
+      endTrigger: fourth,
       end: 'center 45%',
       scrub: true,
       invalidateOnRefresh: true,
@@ -133,7 +171,19 @@ function animateTrack(section) {
     .fromTo(vertical, { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0.05)
     .to(head, { y: () => geometry.y2, duration: 1 }, 0.05)
     .fromTo(horizontal, { scaleX: 0 }, { scaleX: 1, duration: 0.2 }, 1.05)
-    .to(head, { x: () => geometry.end, duration: 0.2 }, 1.05);
+    .to(head, { x: () => geometry.end2, duration: 0.2 }, 1.05)
+    .fromTo(v2, { scaleY: 0 }, { scaleY: 1, duration: 1.6 }, 1.25)
+    .to(head, { y: () => geometry.y4, duration: 1.6 }, 1.25)
+    .fromTo(h4, { scaleX: 0 }, { scaleX: 1, duration: 0.2 }, 2.85)
+    .to(head, { x: () => geometry.end4, duration: 0.2 }, 2.85);
+
+  const split = 1.25 + 1.6 * ((geometry.y3 - geometry.y2) / (geometry.y4 - geometry.y2));
+  timeline
+    .set(branchHead, { opacity: 0 }, 0)
+    .fromTo(branchHead, { x: () => geometry.end2, y: () => geometry.y3 }, { x: () => geometry.kickerEnd, duration: 0.3 }, split)
+    .fromTo(branchHead, { opacity: 0 }, { opacity: 1, duration: 0.02 }, split)
+    .fromTo(h3, { scaleX: 0 }, { scaleX: 1, duration: 0.3 }, split)
+    .to(branchHead, { opacity: 0, duration: 0.1 }, split + 0.3);
 
   let inView = false;
   ScrollTrigger.create({
@@ -151,9 +201,12 @@ function animateTrack(section) {
       const bounds = section.getBoundingClientRect();
       const dot = head.getBoundingClientRect();
       const a = gsap.getProperty(head, 'opacity');
+      const branch = branchHead.getBoundingClientRect();
+      const branchAlpha = gsap.getProperty(branchHead, 'opacity');
       return [
         { x: bounds.left + geometry.start, y: bounds.top + geometry.y1, a },
         { x: dot.left + dot.width / 2, y: dot.top + dot.height / 2, a },
+        ...(branchAlpha > 0.01 ? [{ x: branch.left + branch.width / 2, y: branch.top + branch.height / 2, a: branchAlpha }] : []),
       ];
     },
   });

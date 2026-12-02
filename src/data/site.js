@@ -52,9 +52,33 @@ export const competitions = [
       { value: 'Top 36', label: 'Teams worldwide' },
     ],
   },
+  {
+    code: 'ARC',
+    side: 'left',
+    name: 'Anatolian Rover Challenge',
+    body: [
+      `The Anatolian Rover Challenge is an international rover competition held in Anatolia, Turkey, and
+      organised by the Space Exploration Society (UKET) since 2022. Its narrative-driven missions take
+      teams through scenarios set on the Moon, Mars and Earth, combining rover engineering and strategic
+      teamwork with the culture of Anatolia.`,
+      `At ARC 2022 we placed 2nd worldwide and took home both the Best Autonomous Controls and the Best
+      Science Vertical awards.`,
+    ],
+    achievements: [
+      { value: '2nd', label: 'Worldwide · ARC 2022' },
+      { value: 'Autonomy', label: 'Best Autonomous Controls' },
+      { value: 'Science', label: 'Best Science Vertical' },
+    ],
+  },
+  {
+    code: 'ARCH',
+    side: 'right',
+    teaser: 'going to arch soon in 2027',
+  },
 ];
 
 export const videos = [
+  { id: 'vUaXvADId5Y', title: 'System Design & Development Review', event: 'IRC 2027' },
   { id: 'IVZa6zv74PM', title: 'System Design & Development Review', event: 'IRC 2026' },
   { id: 'ioGzhbUQDJ0', title: 'Video Presentation Review', event: 'ARC 2025' },
   { id: 'XeAp0NykUMQ', title: 'Video Presentation Review', event: 'ARC 2024' },
@@ -76,6 +100,7 @@ export const contact = {
     { name: 'Instagram', url: 'https://www.instagram.com/kratosbitsgoa/' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/kratosbitsgoa/' },
     { name: 'Facebook', url: 'https://www.facebook.com/KratosBITSGoa/' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@kratosbitsgoa' },
   ],
 };
 
