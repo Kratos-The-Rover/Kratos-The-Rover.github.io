@@ -7,6 +7,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 const FRONT = new THREE.Vector3(-1, 0, 0);
 const MAX_ELEVATION = 89.9;
 const MAX_ROCK = 14;
+const WHEELS = ['wheel_front_left', 'wheel_front_right', 'wheel_rear_left', 'wheel_rear_right'];
 const SAMPLE_STRIDE = 11;
 const OUTLIER_QUANTILE = 0.003;
 
@@ -77,6 +78,9 @@ export function mountAresOrbit(canvas, url) {
     pivot.rotation.y = degToRad(state.spin);
     const rock = degToRad(MAX_ROCK) * (state.rock ?? 0);
     joints.forEach(({ node, axis, gain, rest }) => node.quaternion.copy(rest).multiply(new THREE.Quaternion().setFromAxisAngle(axis, rock * gain)));
+    // `roll` turns every wheel about its axle (radians), as if the rover were driving.
+    const roll = state.roll ?? 0;
+    wheels.forEach(({ node, rest }) => node.quaternion.copy(rest).multiply(new THREE.Quaternion().setFromAxisAngle(AXLE, roll)));
     const elevation = degToRad(Math.min(state.el, MAX_ELEVATION));
     const around = FRONT.clone().applyAxisAngle(UP, degToRad(state.az));
 
@@ -107,12 +111,18 @@ export function mountAresOrbit(canvas, url) {
   // Joints that rock with `state.rock` (-1..1): the bogies pivot in opposite directions (as a
   // differential makes them) and the differential bar rolls between them.
   const joints = [];
+  const wheels = [];
+  const AXLE = new THREE.Vector3(0, 1, 0);
   const jointAxis = { bogey_left: [new THREE.Vector3(0, 1, 0), 1], bogey_right: [new THREE.Vector3(0, 1, 0), -1], differential: [new THREE.Vector3(1, 0, 0), -0.55] };
 
   new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(url, ({ scene: model }) => {
     Object.entries(jointAxis).forEach(([name, [axis, gain]]) => {
       const node = model.getObjectByName(name);
       if (node) joints.push({ node, axis, gain, rest: node.quaternion.clone() });
+    });
+    WHEELS.forEach((name) => {
+      const node = model.getObjectByName(name);
+      if (node) wheels.push({ node, rest: node.quaternion.clone() });
     });
     radius = prepareModel(model);
     pivot.add(model);

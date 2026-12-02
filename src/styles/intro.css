@@ -94,7 +94,7 @@
   background: #000;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease-in;
+  transition: opacity 0.45s ease-in;
 }
 
 .exit-fade.is-active {

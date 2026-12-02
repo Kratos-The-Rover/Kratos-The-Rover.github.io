@@ -112,7 +112,7 @@ function viewName({ az, el, spin }) {
 }
 
 function animateOrbit() {
-  const camera = { az: 0, el: 22, spin: 0, dolly: 1.9, focus: 0, rock: 0 };
+  const camera = { az: 0, el: 22, spin: 0, dolly: 1.9, focus: 0, rock: 0, roll: 0 };
   const label = document.getElementById('ares-orbit-label');
   const container = document.getElementById('ares-orbit');
   const captions = gsap.utils.toArray('[data-caption]', container);
@@ -137,43 +137,46 @@ function animateOrbit() {
   timeline
     .fromTo('.ares-orbit-canvas', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0)
     .fromTo('.ares-orbit-glow', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 0)
-    .to(camera, { dolly: 1, duration: 3.6, ease: 'power2.out' }, 0);
-  show(captions[0], 0.8, 1.8);
+    .to(camera, { dolly: 1, duration: 6, ease: 'power1.out' }, 0);
+  show(captions[0], 2.4, 2.2);
 
   // 2 New suspension: drift round to the front-right corner and ease in on the bogies.
   timeline
-    .to(camera, { az: -40, el: 20, duration: 5 }, 3.2)
-    .to(camera, { dolly: 0.82, duration: 4.4 }, 4.4)
-    .to(camera, { dolly: 0.78, duration: 2.6, ease: 'none' }, 8.8)
-    .to(camera, { dolly: 1, duration: 3.6 }, 11.4);
-  show(captions[1], 8.2, 2.4);
+    .to(camera, { az: -40, el: 20, duration: 5 }, 5.6)
+    .to(camera, { dolly: 0.82, duration: 4.4 }, 6.8)
+    .to(camera, { dolly: 0.78, duration: 2.6, ease: 'none' }, 11.2)
+    .to(camera, { dolly: 1, duration: 3.6 }, 13.8);
+  show(captions[1], 10.6, 2.4);
 
   // 3 Differential drive system: rise over the top and rock the bogies against each other.
   timeline
-    .to(camera, { el: 90, duration: 5 }, 11.8)
-    .to(camera, { rock: 1, duration: 1.6 }, 16.4)
-    .to(camera, { rock: -1, duration: 2.4 }, 18)
-    .to(camera, { rock: 0.6, duration: 2 }, 20.4)
-    .to(camera, { rock: 0, duration: 1.6 }, 22.4);
-  show(captions[2], 16.2, 4.6);
+    .to(camera, { el: 90, duration: 5 }, 14.2)
+    .to(camera, { rock: 1, duration: 1.6 }, 18.8)
+    .to(camera, { rock: -1, duration: 2.4 }, 20.4)
+    .to(camera, { rock: 0.6, duration: 2 }, 22.8)
+    .to(camera, { rock: 0, duration: 1.6 }, 24.8);
+  show(captions[2], 18.6, 4.6);
 
   // 4 Custom wheels: round to the rear corner, sink low and ease in on the near wheel.
   timeline
-    .to(camera, { spin: 180, duration: 6.4 }, 22.4)
-    .to(camera, { el: 14, duration: 5 }, 24.8)
-    .to(camera, { focus: 1, dolly: 0.5, duration: 4.4 }, 28.4)
-    .to(camera, { dolly: 0.47, duration: 2.8, ease: 'none' }, 32.8);
-  show(captions[3], 32, 3);
+    .to(camera, { spin: 180, duration: 6.4 }, 24.8)
+    .to(camera, { el: 14, duration: 5 }, 27.2)
+    .to(camera, { focus: 1, dolly: 0.5, duration: 4.4 }, 30.8)
+    .to(camera, { dolly: 0.47, duration: 2.8, ease: 'none' }, 35.2);
+  show(captions[3], 34.4, 3);
+
+  // The wheels turn with the scroll for the whole wheel beat.
+  timeline.to(camera, { roll: -Math.PI * 4, duration: 10, ease: 'none' }, 30.8);
 
   // Pull back out to the closing view, then sign off top right.
   timeline
-    .to(camera, { focus: 0, dolly: 1, duration: 4.4 }, 35.6)
-    .to(camera, { az: 0, duration: 4.8 }, 35.2)
-    .to(camera, { el: 0, duration: 4.6 }, 35.4)
-    .fromTo('#ares-orbit-title', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: 'power1.inOut' }, 39.4)
+    .to(camera, { focus: 0, dolly: 1, duration: 4.4 }, 38)
+    .to(camera, { az: 0, duration: 4.8 }, 37.6)
+    .to(camera, { el: 0, duration: 4.6 }, 37.8)
+    .fromTo('#ares-orbit-title', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: 'power1.inOut' }, 41.8)
     .to({}, { duration: 2 });
 
-  ScrollTrigger.create({ animation: timeline, trigger: container, start: 'top top', end: '+=1800%', pin: true, scrub: 2 });
+  ScrollTrigger.create({ animation: timeline, trigger: container, start: 'top top', end: '+=1900%', pin: true, scrub: 2 });
 
   new IntersectionObserver((entries, observer) => {
     if (!entries[0].isIntersecting) return;
