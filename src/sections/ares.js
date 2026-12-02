@@ -4,10 +4,10 @@ import { asset, list } from '../core/dom.js';
 
 const LAP_START = -25;
 const CAPTIONS = [
-  { title: 'New chassis' },
-  { title: 'New suspension' },
-  { title: 'Differential drive system' },
-  { title: 'Custom 3D printed wheels', note: 'New drive assembly' },
+  { title: 'New chassis', note: 'Lighter, smaller, better' },
+  { title: 'New suspension', note: 'Rocker bogie, for a 4 wheel independent drive system' },
+  { title: 'Differential drive system', note: 'Built to fight through any terrain with courage' },
+  { title: 'Custom 3D printed wheels', note: 'In house, built to persevere' },
 ];
 const VIEWS = [
   { key: 'front', label: 'Front', width: 1930, height: 976 },
