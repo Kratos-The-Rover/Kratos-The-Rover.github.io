@@ -13,7 +13,7 @@ import { initNebulae, nebulaeTemplate } from './effects/nebulae.js';
 import { initWebLayer, webLayerTemplate } from './effects/web-layer.js';
 import { initScrollbar, scrollbarTemplate } from './effects/scrollbar.js';
 import { galaxyTemplate, heroTemplate, initHeroScroll, initIntro, splashTemplate } from './sections/hero.js';
-import { initInPageLinks, initSideNav, logoTemplate, sideNavTemplate } from './sections/navigation.js';
+import { initInPageLinks, initSideNav, logoTemplate, sideNavTemplate, initNavIdleLabels } from './sections/navigation.js';
 import { aboutTemplate, initAbout } from './sections/about.js';
 import { competitionsTemplate, initCompetitions } from './sections/competitions.js';
 import { initTeam, teamTemplate } from './sections/team.js';
@@ -66,6 +66,7 @@ initNebulae();
 initGallery();
 initReveals();
 initInPageLinks();
+initNavIdleLabels();
 initLightbox();
 
 window.addEventListener('load', () => ScrollTrigger.refresh());

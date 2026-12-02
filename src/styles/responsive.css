@@ -57,8 +57,18 @@
     padding: 2px 0 2px 12px;
   }
 
+  /* Labels stay tucked away while scrolling and slide out once the page comes to rest. */
   .side-nav-item span:first-child {
-    display: none;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.35s ease, max-width 0.45s ease;
+  }
+
+  .side-nav.is-idle .side-nav-item span:first-child {
+    max-width: 120px;
+    opacity: 1;
   }
 
   .side-nav-line {
@@ -192,5 +202,39 @@
 
   .ares-side-caption {
     margin-top: 12px;
+  }
+
+  /* The cursor-web lines pass beneath the About text rather than across it. */
+  .about-section {
+    z-index: 3;
+    background: linear-gradient(to bottom, var(--bg) 88%, transparent);
+    padding-bottom: 24px;
+  }
+
+  /* All competitions read from the left on a phone. */
+  .comp--right .comp-code {
+    justify-content: flex-start;
+  }
+
+  .comp--right .comp-content {
+    align-items: flex-start;
+  }
+
+  /* 3D callouts sit bottom left, the sign-off top right. */
+  .ares-orbit-caption {
+    top: auto;
+    bottom: 15vh;
+    left: 16px;
+    max-width: 70vw;
+    translate: none;
+    font-size: 1.1rem;
+  }
+
+  .ares-orbit-title {
+    top: 9vh;
+    bottom: auto;
+    left: auto;
+    right: 48px;
+    text-align: right;
   }
 }

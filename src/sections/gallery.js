@@ -9,7 +9,7 @@ const GRID_LAG = 0.25;
 const videoTemplate = ({ id, title, event }, i) => `
       <figure class="video-card reveal${i === 0 ? ' video-card--feature' : ''}">
         <button class="video-frame grow" data-video="${id}" aria-label="Play: ${title}, ${event}">
-          <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="" loading="lazy" />
+          <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onload="if(this.naturalWidth<=120)this.onerror()" onerror="this.onerror=this.onload=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="" loading="lazy" />
           <span class="video-play" aria-hidden="true"></span>
         </button>
         <figcaption><span class="video-event">${event}</span>${title}</figcaption>

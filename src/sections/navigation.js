@@ -64,3 +64,17 @@ export function initInPageLinks() {
     lenis.scrollTo(target, { offset: isAbout ? window.innerHeight * ABOUT_LANDING : 0, duration: 1.4 });
   });
 }
+
+// On phones the section names only show while the page is at rest, so they never sit over content
+// that is moving.
+export function initNavIdleLabels() {
+  const nav = document.querySelector('.side-nav');
+  let timer = 0;
+  const rest = () => nav.classList.add('is-idle');
+  lenis.on('scroll', () => {
+    nav.classList.remove('is-idle');
+    clearTimeout(timer);
+    timer = setTimeout(rest, 450);
+  });
+  timer = setTimeout(rest, 1200);
+}
