@@ -16,3 +16,11 @@ export const maxScroll = () => Math.max(0, document.documentElement.scrollHeight
 export function scrollTargetFor(element) {
   return element.parentElement?.classList.contains('pin-spacer') ? element.parentElement : element;
 }
+
+// Phones get shorter scroll-driven sequences: the same animations, about half the thumb travel.
+export const isPhone = window.matchMedia('(hover: none), (max-width: 768px)').matches;
+export const scrollScale = isPhone ? 0.5 : 1;
+export const scrollLength = (percent) => `+=${Math.round(percent * scrollScale)}%`;
+
+// Stop phone browsers' address-bar show/hide from re-measuring every trigger mid-scroll.
+ScrollTrigger.config({ ignoreMobileResize: true });

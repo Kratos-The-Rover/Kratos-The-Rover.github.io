@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import { poem } from '../data/site.js';
+import { scrollLength } from '../core/scroll.js';
 import { list } from '../core/dom.js';
 
 export const historyTemplate = () => `
@@ -28,7 +29,7 @@ export function initHistory() {
   // Paced like a film title sequence: the first two lines land close together, the third waits and
   // arrives slowly; "meet the upgrade" lingers, and the ARES title holds a long time before a slow fade.
   gsap.timeline({
-    scrollTrigger: { trigger: '#history', start: 'top top', end: '+=1700%', pin: true, scrub: 1.5 },
+    scrollTrigger: { trigger: '#history', start: 'top top', end: scrollLength(1700), pin: true, scrub: 1.5 },
   })
     .set('#history-phase-1', { opacity: 1 })
     .set([first, second, third], { opacity: 0, y: 15 })

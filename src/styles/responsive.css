@@ -238,3 +238,17 @@
     text-align: right;
   }
 }
+
+/* Phones: the side band is held in place by sticky positioning on a shorter runway. */
+@media (hover: none), (max-width: 768px) {
+  .ares-runway {
+    height: 200svh;
+  }
+
+  .ares-runway .ares-band {
+    position: sticky;
+    top: 50svh;
+    translate: 0 -50%;
+    transform: none !important;
+  }
+}

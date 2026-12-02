@@ -4,6 +4,7 @@ import gallery from '../data/gallery.json';
 import { about } from '../data/site.js';
 import { asset, list, white } from '../core/dom.js';
 import { scrambleLabel } from '../core/scramble.js';
+import { scrollScale } from '../core/scroll.js';
 import { addWebPainter } from '../effects/web-layer.js';
 
 const COLUMNS = 3;
@@ -116,7 +117,7 @@ export function initAbout() {
     animation: timeline,
     trigger: '#experience-wrapper',
     start: 'top top',
-    end: () => `+=${window.innerHeight * SCROLL_PER_SECOND * timeline.duration()}`,
+    end: () => `+=${window.innerHeight * SCROLL_PER_SECOND * scrollScale * timeline.duration()}`,
     pin: true,
     scrub: true,
     invalidateOnRefresh: true,

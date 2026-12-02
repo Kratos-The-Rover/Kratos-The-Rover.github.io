@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { isPhone, scrollLength } from '../core/scroll.js';
 import { asset, list } from '../core/dom.js';
 
 const LAP_START = -25;
@@ -89,7 +90,9 @@ function animateSideBand() {
     } else {
       top = parked;
     }
-    gsap.set(band, { y: top - runwayTop });
+    // On phones the band is held by CSS sticky (scrolling there is native and a script-set position
+    // lags the finger, which jitters); only the sideways drift is driven from here.
+    if (!isPhone) gsap.set(band, { y: top - runwayTop });
     gsap.set('.ares-track', { xPercent: wrap(LAP_START + gsap.parseEase('sine.inOut')(progress) * 50) });
     reveal.progress(gsap.utils.clamp(0, 1, progress / (EASE_IN * 0.9)));
   };
@@ -176,7 +179,7 @@ function animateOrbit() {
     .fromTo('#ares-orbit-title', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: 'power1.inOut' }, 41.8)
     .to({}, { duration: 2 });
 
-  ScrollTrigger.create({ animation: timeline, trigger: container, start: 'top top', end: '+=1900%', pin: true, scrub: 2 });
+  ScrollTrigger.create({ animation: timeline, trigger: container, start: 'top top', end: scrollLength(1900), pin: true, scrub: isPhone ? 1 : 2 });
 
   new IntersectionObserver((entries, observer) => {
     if (!entries[0].isIntersecting) return;
