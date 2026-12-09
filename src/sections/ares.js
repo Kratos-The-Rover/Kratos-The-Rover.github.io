@@ -7,7 +7,7 @@ const LAP_START = -25;
 const CAPTIONS = [
   { title: 'New chassis', note: 'Lighter, smaller, better' },
   { title: 'New suspension', note: 'Rocker bogie, for a 4 wheel independent drive system' },
-  { title: 'Differential drive system', note: 'Built to fight through any terrain with courage' },
+  { title: 'Differential suspension system', note: 'Built to fight through any terrain with courage' },
   { title: 'Custom 3D printed wheels', note: 'In house, built to persevere' },
 ];
 const VIEWS = [
@@ -141,7 +141,7 @@ function animateOrbit() {
     .fromTo('.ares-orbit-canvas', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0)
     .fromTo('.ares-orbit-glow', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, 0)
     .to(camera, { dolly: 1, duration: 6, ease: 'power1.out' }, 0);
-  show(captions[0], 2.4, 2.2);
+  show(captions[0], 2.4, 5.5);
 
   // 2 New suspension: drift round to the front-right corner and ease in on the bogies.
   timeline
@@ -149,16 +149,16 @@ function animateOrbit() {
     .to(camera, { dolly: 0.82, duration: 4.4 }, 6.8)
     .to(camera, { dolly: 0.78, duration: 2.6, ease: 'none' }, 11.2)
     .to(camera, { dolly: 1, duration: 3.6 }, 13.8);
-  show(captions[1], 10.6, 2.4);
+  show(captions[1], 10.6, 5.4);
 
-  // 3 Differential drive system: rise over the top and rock the bogies against each other.
+  // 3 Differential suspension system: rise over the top and rock the bogies against each other.
   timeline
     .to(camera, { el: 90, duration: 5 }, 14.2)
     .to(camera, { rock: 1, duration: 1.6 }, 18.8)
     .to(camera, { rock: -1, duration: 2.4 }, 20.4)
     .to(camera, { rock: 0.6, duration: 2 }, 22.8)
     .to(camera, { rock: 0, duration: 1.6 }, 24.8);
-  show(captions[2], 18.6, 4.6);
+  show(captions[2], 18.6, 9.4);
 
   // 4 Custom wheels: round to the rear corner, sink low and ease in on the near wheel.
   timeline
@@ -166,7 +166,7 @@ function animateOrbit() {
     .to(camera, { el: 14, duration: 5 }, 27.2)
     .to(camera, { focus: 1, dolly: 0.5, duration: 4.4 }, 30.8)
     .to(camera, { dolly: 0.47, duration: 2.8, ease: 'none' }, 35.2);
-  show(captions[3], 34.4, 3);
+  show(captions[3], 34.4, 5.2);
 
   // The wheels turn with the scroll for the whole wheel beat.
   timeline.to(camera, { roll: -Math.PI * 4, duration: 10, ease: 'none' }, 30.8);

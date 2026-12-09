@@ -168,6 +168,10 @@
   color: var(--text-gray);
 }
 
+.ares-orbit-title small {
+  margin-top: 4px;
+}
+
 .ares-orbit-title {
   top: 12vh;
   right: calc(var(--nav-gutter) + 2vw);
