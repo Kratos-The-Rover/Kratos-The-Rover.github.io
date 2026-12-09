@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 import roverImage from '../assets/ares.webp';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { asset } from '../core/dom.js';
-import { lenis } from '../core/scroll.js';
+import { lenis, isPhone } from '../core/scroll.js';
 import { whenReady } from '../core/preload.js';
 import { scrambleText } from '../core/scramble.js';
 import { bootCrosshair } from '../core/cursor.js';
@@ -48,23 +48,27 @@ export const heroTemplate = () => `
     </div>
   </section>`;
 
+// Phones: fade only, no slide/wipe.
+const slide = (px) => (isPhone ? 0 : px);
+
 function heroEntrance() {
   return gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } })
-    .from('.nav-logo-group', { y: -20, opacity: 0, duration: 0.8, ease: 'power3.out' }, 1)
+    .from('.nav-logo-group', { y: slide(-20), opacity: 0, duration: 0.8, ease: 'power3.out' }, 1)
     .fromTo('#hero-label', { opacity: 0 }, {
       opacity: 1,
       duration: 0.2,
       onStart: () => scrambleText(document.getElementById('hero-label'), LABEL, 0.8),
     }, 0)
-    .from('#hero-btn', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0)
+    .from('#hero-btn', { y: slide(20), opacity: 0, duration: 0.8, ease: 'power3.out' }, 0)
     .from('#hero-rover-wrapper', { scale: 0.95, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0)
     .from('#hero-grid', { opacity: 0, duration: 0.3, ease: 'power2.out' }, 0)
-    .fromTo('#hero-title',
-      { x: -20, webkitMaskPosition: '100% 0%', maskPosition: '100% 0%' },
-      { x: 0, webkitMaskPosition: '0% 0%', maskPosition: '0% 0%', duration: 2.2, ease: 'power3.out' }, 0.3)
+    .fromTo('#hero-title', isPhone
+      ? { opacity: 0, webkitMaskPosition: '0% 0%', maskPosition: '0% 0%' }
+      : { x: -20, webkitMaskPosition: '100% 0%', maskPosition: '100% 0%' },
+      { x: 0, opacity: 1, webkitMaskPosition: '0% 0%', maskPosition: '0% 0%', duration: isPhone ? 1.2 : 2.2, ease: 'power3.out' }, 0.3)
     .to('#galaxy-slash', { scaleY: 1.5, duration: 2, ease: 'power2.out' }, 0.3)
     .to('#galaxy-slash', { scaleY: 0, opacity: 0, duration: 4, ease: 'power2.inOut' }, 2.3)
-    .from('.side-nav-item', { x: 30, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 1.5);
+    .from('.side-nav-item', { x: slide(30), opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 1.5);
 }
 
 export function initIntro() {
